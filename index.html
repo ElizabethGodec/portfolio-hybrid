@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizabeth Godec · Portfolio</title>
+<meta name="description" content="Elizabeth (Liz) Godec — New Media Interactive Development student at RIT. Front-end development, visual design and storytelling.">
+<meta property="og:title" content="Elizabeth Godec · Portfolio">
+<meta property="og:description" content="New Media Interactive Development @ RIT — design, front-end development and storytelling.">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+/* Layout 3 — hybrid: a draggable desktop collage up top, scrolling sections below */
+.scene{position:relative;height:max(100svh,760px);padding-top:32px;overflow:hidden}
+.scene .center{position:absolute;inset:32px 0 0;display:grid;place-content:center;padding:0 16px;pointer-events:none;z-index:2}
+.scene .center .pills{pointer-events:auto;margin-bottom:22px}
+.scene .center .name{pointer-events:auto}
+.scene .win.draggable{position:absolute;margin:0}
+.scene .win.draggable:hover{box-shadow:0 30px 70px -24px rgba(25,60,140,.6)}
+.scene img{pointer-events:none;-webkit-user-drag:none}
+.w-shot{left:5%;top:16%;width:clamp(200px,20vw,320px);z-index:3}
+.w-shot img{aspect-ratio:5/6}
+.w-jazz{left:17%;top:62%;width:clamp(130px,11vw,180px);z-index:4}
+.w-jazz img{aspect-ratio:1}
+.w-li{left:4%;top:66%;width:clamp(150px,12vw,200px);z-index:4}
+.w-team{right:9%;top:16%;width:clamp(200px,17vw,300px);z-index:3}
+.w-team img{aspect-ratio:4/3}
+.w-poster{right:4%;top:40%;width:clamp(190px,17vw,290px);z-index:4}
+.w-poster img{aspect-ratio:4/5}
+.w-np{left:calc(50% - 140px);bottom:7%;width:280px;z-index:4}
+.drag-hint{position:absolute;left:50%;bottom:2%;translate:-50% 0;font-size:13px;color:var(--ink-soft);z-index:1}
+.card-li{padding:14px;font-size:13px}
+.card-li .av{width:44px;height:44px;border-radius:50%;overflow:hidden;margin-bottom:8px}
+.card-li .av img{width:100%;height:100%;object-fit:cover}
+.card-li strong{display:block;font-size:14px}
+.card-li span{color:var(--ink-soft)}
+.card-li a{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;border-radius:999px;padding:3px 10px;text-decoration:none;font-weight:600;pointer-events:auto}
+@media(max-width:900px){
+  .scene{height:auto;overflow:visible;padding:70px 16px 40px;display:grid;gap:18px}
+  .scene .center{position:static;order:-1;pointer-events:auto}
+  .scene .win.draggable{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto;translate:none;width:min(100%,320px);justify-self:center}
+  .w-li,.w-team,.drag-hint{display:none}
+}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div><div class="cloud"></div></div>
+
+<header class="menubar">
+  <span data-icon="logo" style="color:var(--accent);display:flex"></span>
+  <span class="hello">Hi! I'm Liz :)</span>
+  <nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#portfolio">Portfolio</a><a href="#more">Fun facts</a><a href="#contact">Contact</a></nav>
+  <div class="right"><span class="stat" data-icon="wifi" style="display:flex"></span><span class="stat" data-icon="batt" style="display:flex"></span><span id="clock"></span></div>
+</header>
+
+<main>
+<section class="scene" id="top">
+  <div class="center">
+    <div class="pills"><a class="pill" href="#top">home</a><a class="pill" href="#about">about me</a><a class="pill" href="#portfolio">portfolio</a><a class="pill" href="#experience">experience</a><a class="pill" href="#contact">contact</a></div>
+    <h1 class="name"><span>Elizabeth</span><span class="sel">Godec<i></i><i></i><i></i><i></i></span></h1>
+    <p class="tagline" data-type="tagline"></p>
+  </div>
+  <figure class="win photo draggable w-shot popin" style="animation-delay:.2s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">aboutMe.png</span></div><div class="win-body"><img data-img="headshot" alt="Portrait of Elizabeth Godec"></div></figure>
+  <figure class="win photo draggable w-jazz popin" style="animation-delay:.5s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">jazzy.jpg</span></div><div class="win-body"><img data-img="jazzy" alt="My cat Jazzy"></div></figure>
+  <figure class="win draggable w-li popin" style="animation-delay:.65s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">linkedIn.jpg</span></div>
+    <div class="card-li"><div class="av"><img data-img="headshot" alt=""></div><strong>Elizabeth Godec</strong><span>NMID @ RIT · Washington, D.C.</span><br><a data-href="linkedin" target="_blank" rel="noopener">View profile</a></div></figure>
+  <figure class="win photo draggable w-team popin" style="animation-delay:.35s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">experience.png</span></div><div class="win-body"><img data-img="team" alt="Elizabeth with her event team"></div></figure>
+  <figure class="win photo draggable w-poster popin" style="animation-delay:.8s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">portfolio.png</span></div><div class="win-body"><img src="assets/img/poster.svg" alt="Custom typeface poster"></div></figure>
+  <div class="win draggable w-np popin" style="animation-delay:1s"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span>Now playing</span></div><div data-render="nowplaying"></div></div>
+  <div class="drag-hint" aria-hidden="true">psst — drag the windows around</div>
+</section>
+
+<section class="band" id="about"><div class="wrap">
+  <div class="head"><h2>About me</h2><p>Designer, developer, storyteller — and proud cat mom.</p></div>
+  <div class="about-grid">
+    <div class="win reveal"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">aboutMe.txt</span></div><div class="win-body" data-render="about"></div></div>
+    <div class="photos">
+      <figure class="win photo reveal" style="margin:0"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">me.png</span></div><div class="win-body"><img data-img="headshot" alt="Elizabeth Godec" style="aspect-ratio:5/6"></div></figure>
+      <figure class="win photo reveal" style="margin:0"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">event.jpg</span></div><div class="win-body"><img data-img="team" alt="Elizabeth with her event team" style="aspect-ratio:4/3"></div></figure>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="skills" style="padding-inline:0"><div class="wrap" style="padding-inline:max(5vw,16px)">
+  <div class="head"><h2>Skills</h2><p>Where visual design meets front-end code.</p></div></div>
+  <div data-render="marquee"></div>
+  <div class="wrap" style="padding-inline:max(5vw,16px)" data-render="skills"></div>
+</section>
+
+<section class="band" id="experience"><div class="wrap">
+  <div class="head"><h2>Experience</h2><p>Event marketing, social media and video production.</p></div>
+  <div class="win reveal"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span class="fname">experience.app</span></div><div class="win-body" data-render="experience"></div></div>
+</div></section>
+
+<section class="band" id="portfolio"><div class="wrap">
+  <div class="head"><h2>Portfolio</h2><p>Selected design and development projects.</p></div>
+  <div data-render="projects"></div>
+</div></section>
+
+<section class="band" id="more"><div class="wrap">
+  <div class="head"><h2>Want to know me a bit more?</h2></div>
+  <div data-render="facts"></div>
+</div></section>
+
+<section class="band" id="contact"><div class="wrap">
+  <div class="head" style="justify-content:center;text-align:center"><h2>Let's connect</h2></div>
+  <div class="win reveal mail"><div class="win-bar"><div class="lights"><i></i><i></i><i></i></div><span>New Message</span></div><div class="win-body" data-render="contact"></div></div>
+</div></section>
+</main>
+
+<footer>© <span id="year"></span> Elizabeth Godec · Designed &amp; built with lots of blue</footer>
+
+<script src="assets/content.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
